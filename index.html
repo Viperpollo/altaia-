@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>SLICE 2.0</title>
+
+<style>
+body {
+  background: #0b0f1a;
+  color: #00ffff;
+  font-family: Arial;
+  text-align: center;
+}
+
+.container {
+  width: 300px;
+  margin: auto;
+}
+
+.bar {
+  background: #222;
+  border-radius: 10px;
+  margin: 10px 0;
+  overflow: hidden;
+}
+
+.fill {
+  height: 20px;
+  background: #00ffff;
+  width: 0%;
+  transition: 0.5s;
+}
+
+.label {
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🚀 SLICE 2.0</h1>
+
+<div class="container">
+
+<div class="label">Escudos</div>
+<div class="bar"><div id="escudos" class="fill"></div></div>
+
+<div class="label">Casco</div>
+<div class="bar"><div id="casco" class="fill"></div></div>
+
+<div class="label">Combustible</div>
+<div class="bar"><div id="combustible" class="fill"></div></div>
+
+<div class="label">Misiles</div>
+<div class="bar"><div id="misiles" class="fill"></div></div>
+
+<div class="label">Provisiones</div>
+<div class="bar"><div id="provisiones" class="fill"></div></div>
+
+<div class="label">Energía</div>
+<div class="bar"><div id="energia" class="fill"></div></div>
+
+</div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDn2Ab6kqRfe5AGaeLTxHB8oiY74X7R9WY",
+  authDomain: "interfaz-altaia.firebaseapp.com",
+  databaseURL: "https://interfaz-altaia-default-rtdb.firebaseio.com",
+  projectId: "interfaz-altaia",
+  storageBucket: "interfaz-altaia.firebasestorage.app",
+  messagingSenderId: "280307456221",
+  appId: "1:280307456221:web:0d6673ca8e6a8d8f70e334"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+const naveRef = ref(db, "naves/SLICE_2");
+
+onValue(naveRef, (snapshot) => {
+  const data = snapshot.val();
+
+  if (!data) return;
+
+  actualizar("escudos", data.escudos);
+  actualizar("casco", data.casco);
+  actualizar("combustible", data.combustible);
+  actualizar("misiles", data.misiles * 5);
+  actualizar("provisiones", data.provisiones);
+  actualizar("energia", data.energia);
+});
+
+function actualizar(id, valor) {
+  document.getElementById(id).style.width = valor + "%";
+}
+
+</script>
+
+</body>
+</html>

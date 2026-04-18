@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Panel Altaia</title>
+
+<style>
+body {
+  background: #111;
+  color: #00ffff;
+  font-family: Arial;
+  text-align: center;
+}
+
+button {
+  margin: 10px;
+  padding: 10px;
+  background: #00ffff;
+  border: none;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎮 PANEL DE CONTROL</h1>
+
+<button onclick="cambiar('escudos', -10)">-10 Escudos</button>
+<button onclick="cambiar('casco', -10)">-10 Casco</button>
+<button onclick="cambiar('combustible', -5)">-5 Combustible</button>
+<button onclick="cambiar('misiles', -1)">Gastar misil</button>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, update, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDn2Ab6kqRfe5AGaeLTxHB8oiY74X7R9WY",
+  authDomain: "interfaz-altaia.firebaseapp.com",
+  databaseURL: "https://interfaz-altaia-default-rtdb.firebaseio.com",
+  projectId: "interfaz-altaia",
+  storageBucket: "interfaz-altaia.firebasestorage.app",
+  messagingSenderId: "280307456221",
+  appId: "1:280307456221:web:0d6673ca8e6a8d8f70e334"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+window.cambiar = async (campo, valor) => {
+  const refNave = ref(db, "naves/SLICE_2");
+
+  const snapshot = await get(refNave);
+  const data = snapshot.val();
+
+  let nuevo = data[campo] + valor;
+
+  if (nuevo < 0) nuevo = 0;
+  if (nuevo > 100) nuevo = 100;
+
+  update(refNave, {
+    [campo]: nuevo
+  });
+};
+
+</script>
+
+</body>
+</html>
